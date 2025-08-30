@@ -11,30 +11,15 @@ class Beverage(ABC):
     """
     def __init__(self):
         self.description = "Bebida Desconocida"
-        self.size = "Tamaño"
+
 
     def get_description(self) -> str:
         """
         Devuelve la descripción de la bebida.
         """
         return self.description
-    def get_size(self) -> str:
-        """
-        Devuelve el tamaño de la bebida.
-        """
-        return self.size
 
-    def set_size(self, size) -> str:
-        """
-        Método abstracto que las subclases deben implementar para setear
-        el tamaño de la bebida.
-        """
-        sizes= ["Tall", "Grande", "Venti"]
-        if size in sizes:
-            self.size =  size
-        else:
-            print ("Tamaño no adecuado se asume Tall")
-        pass
+
 
     @abstractmethod
     def cost(self) -> float:
@@ -51,7 +36,7 @@ class HouseBlend(Beverage):
     """
     def __init__(self):
         self.description = "Café de la Casa"
-        self.size = "Tall"
+
     def cost(self) -> float:
         return 0.89
 
@@ -72,8 +57,6 @@ class Decaf(Beverage):
     """
     def __init__(self):
         self.description = "Café Descafeinado"
-        self.size = "Tall"        
-
 
     def cost(self) -> float:
         return 1.05

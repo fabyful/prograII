@@ -55,17 +55,17 @@ Si pedimos **DarkRoast + Mocha + Mocha + Whip**, cuando invocamos `cost()` en el
 
 > Recomendación: resolver en **pequeños commits**, con **pruebas** por cada consigna.
 
-### Nivel 1 — Calentamiento   ==>>HECHO
+### Nivel 1 — Calentamiento
 1. **Nuevo condimento**: implementar `Caramel` (Caramelo) con un costo fijo (p. ej., `$0.20`).  
    - Actualizar `get_description()` y `cost()` como en `Mocha`.  
    - Demostrar en `main.py` un pedido con Caramelo.
 2. **Doble/Triple**: crear bebidas con **doble** y **triple** condimento (p. ej., *Double Mocha*). Animarse a encadenar muchas capas; confirmar que los totales se calculan bien.
 
-### Nivel 2 — Tamaños (**Tall/Grande/Venti**) y precios dependientes del tamaño ==>>HECHO REVISAR SI NO DUPLIQUE ESTADO
+### Nivel 2 — Tamaños (**Tall/Grande/Venti**) y precios dependientes del tamaño
 1. Agregar a `Beverage` las operaciones `set_size(size)` y `get_size()`.  
 2. Hacer que **al menos** `Soy` cobre según tamaño (p. ej., Tall 0.10, Grande 0.15, Venti 0.20) y leer el `size` del componente envuelto.  
 3. Validar con 2–3 ejemplos reales: *HouseBlend Venti + Soy*, etc.  
-   > Pista: los decoradores deben **propagar** o **consultar** el tamaño del beverage envuelto; no dupliques estado. fileciteturn3file1   
+   > Pista: los decoradores deben **propagar** o **consultar** el tamaño del beverage envuelto; no dupliques estado. fileciteturn3file1
 
 ### Nivel 3 — Usabilidad y pruebas
 1. **Builder/Factory simple (opcional)**: para no escribir a mano todas las “envolturas”, crear una función tipo `build_beverage(base, size, condiments)` que devuelva el objeto ya decorado.  
