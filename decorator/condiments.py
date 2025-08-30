@@ -13,6 +13,10 @@ class CondimentDecorator(Beverage, ABC):
     """
     def __init__(self, beverage: Beverage):
         self._beverage = beverage
+        self._size= beverage.get_size()
+
+    def get_size(self):
+        return self._size
 
     @abstractmethod
     def get_description(self) -> str:
@@ -47,8 +51,12 @@ class Soy(CondimentDecorator):
         return self._beverage.get_description() + ", Soja"
 
     def cost(self) -> float:
-        return self._beverage.cost() + 0.15
-
+        if self._size == "Tall":
+            return self._beverage.cost() + 0.10
+        elif  self._size == "Grande":
+            return self._beverage.cost() + 0.15
+        else:
+            return self._beverage.cost() + 0.20
 class Whip(CondimentDecorator):
     """
     Decorador para añadir Crema a una bebida.
@@ -58,3 +66,13 @@ class Whip(CondimentDecorator):
 
     def cost(self) -> float:
         return self._beverage.cost() + 0.10
+
+class Caramel(CondimentDecorator):
+    """
+    Decorador para añadir Crema a una bebida.
+    """
+    def get_description(self) -> str:
+        return self._beverage.get_description() + ", Caramelo"
+
+    def cost(self) -> float:
+        return self._beverage.cost() + 0.20
